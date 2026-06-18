@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>พัชญา เล็กทรงเจริญ - Portfolio</title>
+    <!-- Google Fonts สำหรับฟอนต์ภาษาไทยที่ทันสมัยและอ่านง่าย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS RESET & VARIABLES */
+        :root {
+            --bg-color: #fdf2f8; 
+            --card-bg: #fff1f2; 
+            --text-main: #1f2937; 
+            --text-muted: #6b7280; 
+            --accent: #f472b6; 
+            --accent-hover: #f9a8d4; 
+            --border: #fbcfe8; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            overflow-x: hidden; /* ป้องกันสติ๊กเกอร์ลอยเลยขอบจอ */
+        }
+
+        /* LAYOUT CONTAINER */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* HERO SECTION */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            position: relative; 
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f472b6, #fbcfe8); 
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(244, 114, 182, 0.3); 
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            color: var(--accent); 
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* 🎪 โค้ดสร้างเอฟเฟกต์สติ๊กเกอร์ลอยดุ๊กดิ๊ก */
+        .sticker {
+            position: absolute;
+            font-size: 2.2rem; 
+            pointer-events: none; 
+            user-select: none;
+            display: inline-block;
+        }
+
+        /* กำหนดให้สติ๊กเกอร์ลอยนุ่มๆ ด้วยความเร็วที่ต่างกันเล็กน้อย */
+        .float-animation-1 {
+            animation: floatMove1 4s ease-in-out infinite;
+        }
+        
+        .float-animation-2 {
+            animation: floatMove2 5s ease-in-out infinite;
+        }
+
+        /* สติ๊กเกอร์แบบที่ 1: ลอยขึ้นลง + หมุนนิดๆ */
+        @keyframes floatMove1 {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(8deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* สติ๊กเกอร์แบบที่ 2: ลอยเฉียงๆ + หมุนคนละฝั่ง */
+        @keyframes floatMove2 {
+            0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) translateX(5px) rotate(-10deg); }
+            100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+        }
+
+        /* จัดตำแหน่งสติ๊กเกอร์แต่ละชิ้น */
+        .stk-header-left  { top: -10px; left: 10%; }
+        .stk-header-right { top: 10px; right: 10%; }
+        .stk-about        { bottom: -10px; right: 15px; }
+        .stk-skills       { bottom: -10px; right: 15px; font-size: 1.8rem; }
+        .stk-project      { top: -20px; right: 30px; }
+        .stk-contact      { bottom: 10px; right: 20px; }
+
+        /* GRID SYSTEM */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .span-2 {
+                grid-column: span 2;
+            }
+        }
+
+        /* CARDS */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            position: relative; /* เพื่อให้สติ๊กเกอร์เกาะอยู่ตามกล่องได้ */
+        }
+
+        .card:hover {
+            transform: translateY(-4px); /* เพิ่มให้ลอยขึ้นตอนเอาเมาส์มาชี้ */
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(244, 114, 182, 0.1);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent); 
+        }
+
+        /* SKILLS TAGS */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .skills-list li {
+            background-color: var(--bg-color); 
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        /* PROJECTS LIST */
+        .project-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .project-item h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-main); 
+        }
+
+        .project-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* LINKS */
+        a {
+            color: var(--accent); 
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        /* CONTACT INFO */
+        .contact-info p {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HERO SECTION -->
+        <header>
+            <!-- สติ๊กเกอร์ลอยดุ๊กดิ๊กตรงส่วนหัวจอ -->
+            <div class="sticker float-animation-1 stk-header-left">✨</div>
+            <div class="sticker float-animation-2 stk-header-right">🎀</div>
+            
+            <div class="avatar">PL</div>
+            <h1>พัชญา เล็กทรงเจริญ</h1>
+            <p>Student & Aspiring Web Developer</p>
+        </header>
+
+        <!-- MAIN SECTION -->
+        <main class="grid grid-2">
+            
+            <!-- เกี่ยวกับฉัน -->
+            <section class="card">
+                <h2>👤 เกี่ยวกับฉัน</h2>
+                <p>กำลังเรียนรู้การสร้างเว็บไซต์และอยากพัฒนาโปรเจกต์ที่มีประโยชน์</p>
+                <!-- สติ๊กเกอร์ลอยดุ๊กดิ๊กในกล่อง -->
+                <div class="sticker float-animation-2 stk-about">💖</div>
+            </section>
+
+            <!-- ทักษะ -->
+            <section class="card">
+                <h2>🛠️ ทักษะความสามารถ</h2>
+                <ul class="skills-list">
+                    <li>Canva</li>
+                    <li>HTML5 / CSS3 พื้นฐาน</li>
+                    <li>การจัดเลย์เอาต์เว็บ (UI Design)</li>
+                    <li>กราฟฟิกออกแบบ</li>
+                </ul>
+                <div class="sticker float-animation-1 stk-skills">🎨</div>
+            </section>
+
+            <!-- ผลงาน -->
+            <section class="card span-2">
+                <h2>🚀 ผลงาน (Portfolio)</h2>
+                <div class="sticker float-animation-2 stk-project">🌟</div>
+                
+                <div class="project-item">
+                    <h3>Personal Portfolio Website</h3>
+                    <p>เว็บไซต์แฟ้มสะสมผลงานส่วนตัวหน้าเดี่ยว ออกแบบให้รองรับการแสดงผลทุกอุปกรณ์ (Responsive) โดยใช้โครงสร้าง HTML และจัดแต่งความสวยงามด้วย CSS</p>
+                    <a href="#" target="_blank" rel="noopener noreferrer">ดูโค้ดของโปรเจกต์นี้ →</a>
+                </div>
+            </section>
+
+            <!-- เป้าหมาย -->
+            <section class="card">
+                <h2>🎯 เป้าหมายในอนาคต</h2>
+                <p>มุ่งมั่นที่จะพัฒนาทักษะการเขียนโค้ดและการสร้างสรรค์เว็บแอปพลิเคชันให้เชี่ยวชาญยิ่งขึ้น เพื่อสร้างเครื่องมือหรือแพลตฟอร์มที่ตอบโจทย์ผู้ใช้งานจริง</p>
+            </section>
+
+            <!-- ช่องทางติดต่อ -->
+            <section class="card">
+                <h2>📞 ช่องทางการติดต่อ</h2>
+                <div class="sticker float-animation-1 stk-contact">🧸</div>
+                <div class="contact-info">
+                    <p>📱 <strong>เบอร์โทรศัพท์:</strong> 0xx-xxx-xxxx</p>
+                    <p>📧 <strong>อีเมล:</strong> your.email@example.com</p>
+                    <p>💻 <strong>GitHub:</strong> <a href="https://github.com/patchaya769" target="_blank" rel="noopener noreferrer">github.com/patchaya769</a></p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
